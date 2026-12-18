@@ -1,49 +1,27 @@
 // =====================================
-// OPENING CURTAIN
+// HR INTRO (2 seconds, once per tab session)
 // =====================================
-window.addEventListener("load", () => {
+(() => {
     const curtain = document.getElementById("curtain");
-    const robotCountdown = document.getElementById("robotCountdown");
-    const countdown = document.getElementById("curtainCountdown");
-    const welcome = document.getElementById("curtainWelcome");
-
-    if (!curtain || !robotCountdown || !countdown || !welcome) return;
-
-    let seconds = 3;
-
-    function animateCountdown() {
-        robotCountdown.classList.remove("counting");
-        void robotCountdown.offsetWidth;
-        robotCountdown.classList.add("counting");
+    if (!curtain) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let alreadyShown = false;
+    try {
+        alreadyShown = sessionStorage.getItem("hrIntroShown") === "1";
+        if (!alreadyShown && !reducedMotion) sessionStorage.setItem("hrIntroShown", "1");
+    } catch (_) {
+        // Storage can be unavailable; play once for this page load.
     }
-
-    function runCountdown() {
-        if (seconds > 1) {
-            seconds -= 1;
-            countdown.textContent = String(seconds);
-            animateCountdown();
-            window.setTimeout(runCountdown, 1000);
-            return;
-        }
-
-        robotCountdown.classList.add("robot-ready");
-        countdown.hidden = true;
-        welcome.classList.add("visible");
-
-        window.setTimeout(() => {
-            document.body.classList.add("page-revealing");
-            curtain.classList.add("is-opening");
-
-            // Hapus overlay setelah animasi tirai selesai.
-            window.setTimeout(() => {
-                curtain.remove();
-            }, 2100);
-        }, 1200);
+    if (reducedMotion || alreadyShown) {
+        curtain.classList.add("is-skipped");
+        return;
     }
-
-    animateCountdown();
-    window.setTimeout(runCountdown, 1000);
-});
+    window.setTimeout(() => {
+        document.body.classList.add("page-revealing");
+        curtain.classList.add("is-opening");
+    }, 1700);
+    window.setTimeout(() => curtain.remove(), 2000);
+})();
 
 // =====================================
 // ROBOT CURSOR

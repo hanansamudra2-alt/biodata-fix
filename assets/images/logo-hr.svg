@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210" role="img" aria-label="HR monogram">
+<defs><linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe3ef"/><stop offset=".48" stop-color="#ed78ad"/><stop offset="1" stop-color="#c32e78"/></linearGradient><linearGradient id="orbit" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#c32e78"/><stop offset=".52" stop-color="#ffd6e8"/><stop offset="1" stop-color="#ed4d9c"/></linearGradient></defs>
+<g fill="url(#pink)" font-family="Georgia,Times New Roman,serif" font-size="150" font-weight="400"><text x="19" y="153">H</text><text x="93" y="153">R</text></g>
+<ellipse cx="120" cy="105" rx="112" ry="29" transform="rotate(-27 120 105)" fill="none" stroke="url(#orbit)" stroke-width="5"/>
+<path d="M207 57l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="url(#pink)"/>
+</svg>
