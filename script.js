@@ -1,5 +1,5 @@
 // =====================================
-// CINEMATIC SOLAR ECLIPSE INTRO (1.5 seconds per page load)
+// CINEMATIC SOLAR ECLIPSE INTRO (3 seconds per page load)
 // =====================================
 (() => {
     const curtain = document.getElementById("curtain");
@@ -23,8 +23,8 @@
     window.setTimeout(() => {
         document.body.classList.add("page-revealing");
         curtain.classList.add("is-opening");
-    }, 1200);
-    window.setTimeout(() => curtain.remove(), 1500);
+    }, 2700);
+    window.setTimeout(() => curtain.remove(), 3000);
 })();
 
 // =====================================

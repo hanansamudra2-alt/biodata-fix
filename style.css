@@ -608,9 +608,9 @@ footer {
 .curtain.video-failed .curtain-video { display:none; }
 .curtain.video-failed .curtain-fallback { opacity:1; }
 .curtain-intro { position:relative; z-index:3; display:grid; justify-items:center; gap:20px; text-align:center; }
-.intro-logo-mark { width:clamp(150px,24vw,260px); height:auto; overflow:visible; opacity:0; filter:drop-shadow(0 0 20px rgba(237,91,167,.4)); animation:introMarkIn 650ms cubic-bezier(.2,.8,.2,1) 80ms forwards,introGlow 300ms ease 900ms both; }
+.intro-logo-mark { width:clamp(150px,24vw,260px); height:auto; overflow:visible; opacity:0; filter:drop-shadow(0 0 20px rgba(237,91,167,.4)); animation:introMarkIn 1300ms cubic-bezier(.2,.8,.2,1) 1000ms forwards,introGlow 400ms ease 2300ms both; }
 .intro-logo-mark ellipse { transform-box:fill-box; transform-origin:center; animation:introOrbit 1.2s linear 400ms both; }
-.intro-wordmark { color:#f6dce9; font-family:'Playfair Display',serif; font-size:clamp(16px,2.5vw,22px); letter-spacing:clamp(8px,1.6vw,14px); padding-left:clamp(8px,1.6vw,14px); opacity:0; animation:introNameIn 450ms ease 420ms forwards; }
+.intro-wordmark { color:#f6dce9; font-family:'Playfair Display',serif; font-size:clamp(16px,2.5vw,22px); letter-spacing:clamp(8px,1.6vw,14px); padding-left:clamp(8px,1.6vw,14px); opacity:0; animation:introNameIn 1300ms ease 1000ms forwards; }
 .curtain.is-opening { opacity:0; visibility:hidden; pointer-events:none; }
 .curtain.is-skipped { display:none; }
 .logo:focus-visible { outline:2px solid var(--burgundy-light); outline-offset:5px; }
