@@ -600,20 +600,23 @@ footer {
 
 
 /* HR OPENING INTRO */
-.curtain { position:fixed; inset:0; z-index:20000; display:grid; place-items:center; overflow:hidden; background:#030304; opacity:1; visibility:visible; pointer-events:none; transition:opacity 300ms ease,visibility 300ms ease; }
+.curtain { position:fixed; inset:0; z-index:20000; display:grid; place-items:center; overflow:hidden; background:#030304; opacity:1; visibility:visible; pointer-events:none; transition:opacity 300ms ease,visibility 300ms ease; animation:curtainFadeIn 1000ms ease-out both; }
 .curtain-fallback,.curtain-video,.curtain-shade { position:absolute; inset:0; width:100%; height:100%; }
 .curtain-fallback { z-index:0; object-fit:cover; opacity:.78; filter:sepia(.2) saturate(.9); }
-.curtain-video { z-index:1; object-fit:cover; filter:sepia(.25) saturate(1.2) contrast(1.08); }
-.curtain-shade { z-index:2; background:radial-gradient(circle at center,rgba(0,0,0,.12),rgba(0,0,0,.58) 78%),rgba(0,0,0,.2); }
+.curtain-video { z-index:1; object-fit:cover; opacity:0; filter:sepia(.25) saturate(1.2) contrast(1.08); animation:eclipseVideoIn 1000ms ease-out 100ms forwards; transition:opacity 700ms ease; }
+.curtain-shade { z-index:2; opacity:.45; background:radial-gradient(circle at center,rgba(0,0,0,.12),rgba(0,0,0,.58) 78%),rgba(0,0,0,.2); transition:opacity 700ms ease; }
 .curtain.video-failed .curtain-video { display:none; }
+.curtain.is-dimming .curtain-shade { opacity:1; }
 .curtain.video-failed .curtain-fallback { opacity:1; }
 .curtain-intro { position:relative; z-index:3; display:grid; justify-items:center; gap:20px; text-align:center; }
-.intro-logo-mark { width:clamp(150px,24vw,260px); height:auto; overflow:visible; opacity:0; filter:drop-shadow(0 0 20px rgba(237,91,167,.4)); animation:introMarkIn 1300ms cubic-bezier(.2,.8,.2,1) 1000ms forwards,introGlow 400ms ease 2300ms both; }
-.intro-logo-mark ellipse { transform-box:fill-box; transform-origin:center; animation:introOrbit 1.2s linear 400ms both; }
-.intro-wordmark { color:#f6dce9; font-family:'Playfair Display',serif; font-size:clamp(16px,2.5vw,22px); letter-spacing:clamp(8px,1.6vw,14px); padding-left:clamp(8px,1.6vw,14px); opacity:0; animation:introNameIn 1300ms ease 1000ms forwards; }
+.intro-logo-mark { width:clamp(150px,24vw,260px); height:auto; overflow:visible; opacity:0; filter:drop-shadow(0 0 20px rgba(237,91,167,.4)); animation:introMarkIn 1000ms cubic-bezier(.2,.8,.2,1) 2000ms forwards,introGlow 700ms ease 3000ms both; }
+.intro-logo-mark ellipse { transform-box:fill-box; transform-origin:center; animation:introOrbit 2s linear 2000ms both; }
+.intro-wordmark { color:#f6dce9; font-family:'Playfair Display',serif; font-size:clamp(16px,2.5vw,22px); letter-spacing:clamp(8px,1.6vw,14px); padding-left:clamp(8px,1.6vw,14px); opacity:0; animation:introNameIn 1000ms ease 2000ms forwards; }
 .curtain.is-opening { opacity:0; visibility:hidden; pointer-events:none; }
 .curtain.is-skipped { display:none; }
 .logo:focus-visible { outline:2px solid var(--burgundy-light); outline-offset:5px; }
+@keyframes curtainFadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes eclipseVideoIn { from { opacity:0; } to { opacity:1; } }
 @keyframes introMarkIn { 0% { opacity:0; transform:scale(.78); } 100% { opacity:1; transform:scale(1); } }
 @keyframes introNameIn { from { opacity:0; transform:translateY(8px); letter-spacing:18px; } to { opacity:1; transform:translateY(0); } }
 @keyframes introGlow { 50% { filter:drop-shadow(0 0 38px rgba(255,83,174,.85)); } }
