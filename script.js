@@ -1,26 +1,30 @@
 // =====================================
-// HR INTRO (2 seconds, once per tab session)
+// CINEMATIC SOLAR ECLIPSE INTRO (1.5 seconds per page load)
 // =====================================
 (() => {
     const curtain = document.getElementById("curtain");
     if (!curtain) return;
+
+    const video = curtain.querySelector(".curtain-video");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let alreadyShown = false;
-    try {
-        alreadyShown = sessionStorage.getItem("hrIntroShown") === "1";
-        if (!alreadyShown && !reducedMotion) sessionStorage.setItem("hrIntroShown", "1");
-    } catch (_) {
-        // Storage can be unavailable; play once for this page load.
-    }
-    if (reducedMotion || alreadyShown) {
+    if (reducedMotion) {
+        document.body.classList.add("page-revealing");
         curtain.classList.add("is-skipped");
         return;
     }
+
+    const showFallback = () => curtain.classList.add("video-failed");
+    if (video) {
+        video.addEventListener("error", showFallback, { once: true });
+        const playback = video.play();
+        if (playback && typeof playback.catch === "function") playback.catch(showFallback);
+    }
+
     window.setTimeout(() => {
         document.body.classList.add("page-revealing");
         curtain.classList.add("is-opening");
-    }, 1700);
-    window.setTimeout(() => curtain.remove(), 2000);
+    }, 1200);
+    window.setTimeout(() => curtain.remove(), 1500);
 })();
 
 // =====================================

@@ -13,8 +13,13 @@
 </head>
 
 <body>\n
-    <!-- HR INTRO -->
-    <div class="curtain" id="curtain" aria-label="Hanan" role="status">
+    <!-- CINEMATIC SOLAR ECLIPSE INTRO -->
+    <div class="curtain" id="curtain" aria-hidden="true">
+        <img class="curtain-fallback" src="assets/images/solar-eclipse-poster.jpg" alt="">
+        <video class="curtain-video" autoplay muted playsinline preload="auto" poster="assets/images/solar-eclipse-poster.jpg">
+            <source src="assets/videos/solar-eclipse-intro.mp4" type="video/mp4">
+        </video>
+        <div class="curtain-shade"></div>
         <div class="curtain-intro">
             <img class="intro-logo-mark" src="assets/images/logo-hr.svg" alt="">
             <p class="intro-wordmark">HANAN</p>
